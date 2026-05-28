@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanctuary Home Pack · NovaHEART Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sage:       #5a7a5a;
+  --sage-light: #8aab8a;
+  --sage-pale:  #e8f0e8;
+  --earth:      #8b6f47;
+  --earth-light:#c4a882;
+  --cream:      #faf8f4;
+  --bark:       #2e2a1e;
+  --forest:     #3c6e47;
+  --blush:      #e8c8c0;
+  --blush-deep: #c07878;
+  --sky:        #7aaac0;
+  --sky-pale:   #e4eff8;
+  --gold:       #c9a84c;
+  --gold-pale:  #faf0d8;
+  --lavender:   #9888c0;
+  --lav-pale:   #f0ecf8;
+  --white:      #ffffff;
+  --shadow:     0 4px 20px rgba(60,80,60,0.10);
+  --shadow-lg:  0 8px 40px rgba(60,80,60,0.16);
+  --radius:     18px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--bark);min-height:100vh;overflow-x:hidden;}
+
+/* ── SCREENS ── */
+.screen{display:none;min-height:100vh;flex-direction:column;}
+.screen.active{display:flex;}
+
+/* ── TOP BAR ── */
+.top-bar{background:var(--forest);color:white;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.top-logo{font-family:'Playfair Display',serif;font-size:15px;font-style:italic;}
+.top-sub{font-size:10px;opacity:.7;letter-spacing:1px;margin-top:1px;}
+.top-actions{display:flex;gap:8px;align-items:center;}
+.icon-btn{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);color:white;padding:7px 14px;border-radius:20px;font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:.2s;}
+.icon-btn:hover{background:rgba(255,255,255,.28);}
+
+/* ── NAV TABS ── */
+.nav-tabs{background:white;border-bottom:2px solid var(--sage-pale);display:flex;overflow-x:auto;flex-shrink:0;scrollbar-width:none;}
+.nav-tabs::-webkit-scrollbar{display:none;}
+.nav-tab{flex-shrink:0;padding:12px 18px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;color:var(--sage);background:none;border:none;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;transition:.2s;white-space:nowrap;}
+.nav-tab.active{color:var(--forest);border-bottom-color:var(--forest);}
+.nav-tab:hover{background:var(--sage-pale);}
+
+/* ── CONTENT AREA ── */
+.content{flex:1;overflow-y:auto;padding:24px 20px;max-width:800px;margin:0 auto;width:100%;}
+
+/* ── HERO ── */
+.hero{background:linear-gradient(135deg,#e8f0e8,#f4ece4,#ece8f4);border-radius:var(--radius);padding:32px 28px;margin-bottom:24px;position:relative;overflow:hidden;}
+.hero::after{content:'🌿';position:absolute;right:20px;bottom:10px;font-size:80px;opacity:.12;}
+.badge{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--sage);font-weight:700;margin-bottom:10px;}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,4vw,2.4rem);color:var(--forest);line-height:1.2;margin-bottom:8px;}
+.hero p{font-size:14px;color:var(--sage);line-height:1.7;max-width:500px;}
+
+/* ── SECTION TITLE ── */
+.section-title{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--forest);margin:28px 0 14px;display:flex;align-items:center;gap:10px;}
+.section-title span{font-size:22px;}
+
+/* ── CARDS ── */
+.card{background:white;border-radius:var(--radius);padding:22px;margin-bottom:16px;box-shadow:var(--shadow);border:2px solid transparent;}
+.card.accent-sage{border-left:4px solid var(--sage-light);}
+.card.accent-blush{border-left:4px solid var(--blush-deep);}
+.card.accent-gold{border-left:4px solid var(--gold);}
+.card.accent-lav{border-left:4px solid var(--lavender);}
+.card.accent-sky{border-left:4px solid var(--sky);}
+.card.accent-earth{border-left:4px solid var(--earth);}
+.card h3{font-family:'Playfair Display',serif;font-size:17px;color:var(--bark);margin-bottom:8px;}
+.card p{font-size:14px;color:#4a5040;line-height:1.7;}
+.card ul{margin:10px 0 0 18px;}
+.card ul li{font-size:14px;color:#4a5040;line-height:1.8;list-style:disc;}
+
+/* ── PILL GRID ── */
+.pill-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+.pill{background:var(--sage-pale);color:var(--sage);border-radius:20px;padding:6px 14px;font-size:13px;font-weight:600;}
+.pill.blush{background:#fceee8;color:var(--blush-deep);}
+.pill.gold{background:var(--gold-pale);color:#8a6a20;}
+.pill.lav{background:var(--lav-pale);color:var(--lavender);}
+.pill.sky{background:var(--sky-pale);color:var(--sky);}
+
+/* ── ROOM CARDS (grid) ── */
+.room-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-bottom:20px;}
+.room-card{background:white;border-radius:var(--radius);padding:20px;cursor:pointer;box-shadow:var(--shadow);border:2px solid transparent;transition:.2s;position:relative;overflow:hidden;}
+.room-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--rc,var(--sage-light));border-radius:var(--radius) var(--radius) 0 0;}
+.room-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:var(--sage-pale);}
+.room-card .r-emoji{font-size:28px;margin-bottom:10px;display:block;}
+.room-card h4{font-family:'Playfair Display',serif;font-size:15px;margin-bottom:5px;}
+.room-card p{font-size:12px;color:var(--sage);line-height:1.5;}
+
+/* ── ROOM DETAIL ── */
+.room-detail{display:none;}
+.room-detail.open{display:block;}
+.room-back{background:none;border:2px solid var(--sage-pale);color:var(--sage);padding:8px 16px;border-radius:20px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;cursor:pointer;margin-bottom:20px;transition:.2s;}
+.room-back:hover{background:var(--sage-pale);}
+
+.setup-step{display:flex;gap:14px;margin-bottom:18px;align-items:flex-start;}
+.setup-num{background:var(--forest);color:white;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0;margin-top:2px;}
+.setup-body h4{font-size:15px;font-weight:700;color:var(--bark);margin-bottom:4px;}
+.setup-body p{font-size:13px;color:#4a5040;line-height:1.65;}
+
+/* ── TRIGGER AUDIT ── */
+.trigger-item{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--sage-pale);}
+.trigger-item:last-child{border-bottom:none;}
+.trigger-label{flex:1;font-size:14px;color:var(--bark);}
+.trigger-sel{display:flex;gap:6px;}
+.t-btn{border:2px solid #ddd;background:white;border-radius:8px;padding:6px 12px;font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:.2s;}
+.t-btn.sel-calm{border-color:var(--sage-light);background:var(--sage-pale);color:var(--forest);}
+.t-btn.sel-trigger{border-color:var(--blush-deep);background:#fceee8;color:var(--blush-deep);}
+.t-btn.sel-neutral{border-color:var(--gold);background:var(--gold-pale);color:#8a6a20;}
+
+/* ── DOPAMINE MENU ── */
+.dm-category{margin-bottom:20px;}
+.dm-category h4{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--sage);font-weight:700;margin-bottom:10px;}
+.dm-items{display:flex;flex-wrap:wrap;gap:8px;}
+.dm-item{border:2px solid var(--sage-pale);background:white;border-radius:12px;padding:8px 14px;font-family:'Nunito',sans-serif;font-size:13px;cursor:pointer;transition:.2s;display:flex;align-items:center;gap:6px;}
+.dm-item.selected{background:var(--forest);color:white;border-color:var(--forest);}
+.dm-item:hover:not(.selected){background:var(--sage-pale);}
+.dm-custom-wrap{display:flex;gap:8px;margin-top:10px;}
+.dm-custom-input{flex:1;border:2px solid var(--sage-pale);border-radius:10px;padding:8px 12px;font-family:'Nunito',sans-serif;font-size:13px;outline:none;}
+.dm-custom-input:focus{border-color:var(--sage-light);}
+.dm-add-btn{background:var(--forest);color:white;border:none;border-radius:10px;padding:8px 14px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;cursor:pointer;}
+.dm-menu-output{background:var(--gold-pale);border:2px solid var(--gold);border-radius:var(--radius);padding:20px;margin-top:16px;display:none;}
+.dm-menu-output h4{font-family:'Playfair Display',serif;font-size:16px;color:var(--bark);margin-bottom:12px;}
+.dm-menu-output ul{list-style:none;padding:0;}
+.dm-menu-output li{padding:6px 0;font-size:14px;border-bottom:1px solid rgba(201,168,76,.2);display:flex;align-items:center;gap:8px;}
+.dm-menu-output li::before{content:'🌟';font-size:12px;}
+
+/* ── DONE LIST ── */
+.done-input-wrap{display:flex;gap:10px;margin-bottom:14px;}
+.done-input{flex:1;border:2px solid var(--sage-pale);border-radius:12px;padding:12px 16px;font-family:'Nunito',sans-serif;font-size:14px;outline:none;background:white;}
+.done-input:focus{border-color:var(--sage-light);}
+.add-done-btn{background:var(--forest);color:white;border:none;border-radius:12px;padding:12px 18px;font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;}
+.done-item{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--sage-pale);border-radius:12px;margin-bottom:8px;animation:slideIn .3s ease;}
+@keyframes slideIn{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+.done-item .di-icon{font-size:18px;}
+.done-item .di-text{flex:1;font-size:14px;color:var(--bark);}
+.done-item .di-del{background:none;border:none;color:var(--blush-deep);cursor:pointer;font-size:16px;padding:2px;}
+.done-empty{text-align:center;padding:30px;color:var(--sage);font-size:14px;font-style:italic;}
+.done-summary{background:linear-gradient(135deg,var(--gold-pale),#f0ffe8);border:2px solid var(--gold);border-radius:var(--radius);padding:16px 20px;margin-bottom:16px;text-align:center;display:none;}
+.done-summary .ds-count{font-family:'Playfair Display',serif;font-size:2rem;color:var(--forest);}
+.done-summary p{font-size:13px;color:var(--sage);}
+
+/* ── SENSORY PROFILE QUIZ ── */
+.quiz-q{margin-bottom:24px;}
+.quiz-q h4{font-size:15px;font-weight:700;color:var(--bark);margin-bottom:10px;line-height:1.5;}
+.quiz-options{display:flex;flex-direction:column;gap:8px;}
+.quiz-opt{border:2px solid var(--sage-pale);background:white;border-radius:12px;padding:12px 16px;text-align:left;font-family:'Nunito',sans-serif;font-size:14px;cursor:pointer;transition:.2s;line-height:1.5;}
+.quiz-opt.selected{background:var(--forest);color:white;border-color:var(--forest);}
+.quiz-opt:hover:not(.selected){background:var(--sage-pale);}
+.quiz-submit{background:var(--forest);color:white;border:none;padding:16px 28px;border-radius:14px;font-family:'Nunito',sans-serif;font-size:16px;font-weight:700;cursor:pointer;width:100%;margin-top:8px;transition:.2s;box-shadow:var(--shadow);}
+.quiz-submit:hover{background:#2d5236;}
+.profile-result{display:none;}
+.profile-result.show{display:block;}
+.profile-badge{border-radius:var(--radius);padding:24px;margin-bottom:16px;text-align:center;}
+.profile-badge h2{font-family:'Playfair Display',serif;font-size:1.6rem;margin-bottom:8px;}
+.profile-badge p{font-size:14px;line-height:1.6;}
+
+/* ── PERMISSION SLIPS ── */
+.slip{background:white;border:2px dashed var(--sage-light);border-radius:var(--radius);padding:20px;margin-bottom:12px;position:relative;}
+.slip-stamp{position:absolute;top:-10px;right:16px;background:var(--forest);color:white;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;letter-spacing:1px;}
+.slip h4{font-family:'Playfair Display',serif;font-size:17px;color:var(--bark);margin-bottom:6px;}
+.slip p{font-size:13px;color:#4a5040;line-height:1.6;margin-bottom:12px;}
+.slip-btn{background:none;border:2px solid var(--sage-light);color:var(--sage);padding:8px 18px;border-radius:20px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:.2s;}
+.slip-btn.granted{background:var(--forest);color:white;border-color:var(--forest);}
+.slip-btn:hover:not(.granted){background:var(--sage-pale);}
+
+/* ── WFH SCHEDULE ── */
+.schedule-block{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--sage-pale);}
+.schedule-block:last-child{border:none;}
+.sb-time{background:var(--forest);color:white;border-radius:10px;padding:6px 10px;font-size:12px;font-weight:700;white-space:nowrap;flex-shrink:0;min-width:70px;text-align:center;}
+.sb-body h4{font-size:14px;font-weight:700;color:var(--bark);margin-bottom:3px;}
+.sb-body p{font-size:12px;color:var(--sage);line-height:1.5;}
+.sb-tag{display:inline-block;background:var(--sage-pale);color:var(--sage);font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;margin-top:4px;}
+
+/* ── UNMASKING MINUTE ── */
+.mask-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--sage-pale);}
+.mask-item:last-child{border:none;}
+.mask-cb{width:22px;height:22px;border:2px solid var(--sage-light);border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;transition:.2s;}
+.mask-cb.checked{background:var(--forest);border-color:var(--forest);color:white;}
+.mask-text{flex:1;font-size:14px;color:var(--bark);line-height:1.5;}
+.mask-text.crossed{text-decoration:line-through;color:var(--sage);opacity:.6;}
+
+/* ── HELP SCRIPTS ── */
+.script-card{background:white;border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:16px;overflow:hidden;}
+.script-header{background:var(--lav-pale);padding:14px 18px;display:flex;align-items:center;gap:10px;cursor:pointer;}
+.script-header h4{font-family:'Playfair Display',serif;font-size:15px;color:var(--bark);flex:1;}
+.script-header .sarrow{color:var(--lavender);font-size:14px;transition:.2s;}
+.script-body{display:none;padding:18px;}
+.script-body.open{display:block;}
+.script-text{background:var(--lav-pale);border-radius:10px;padding:14px;font-size:13px;color:var(--bark);line-height:1.8;margin-bottom:12px;font-style:italic;border-left:3px solid var(--lavender);}
+.copy-btn{background:var(--lavender);color:white;border:none;padding:9px 18px;border-radius:10px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:.2s;}
+.copy-btn:hover{background:#7868a8;}
+
+/* ── PRINT ── */
+.print-kit-btn{background:linear-gradient(135deg,var(--earth),#a07838);color:white;border:none;padding:16px 24px;border-radius:14px;font-family:'Nunito',sans-serif;font-size:16px;font-weight:700;cursor:pointer;width:100%;margin-bottom:12px;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;gap:10px;transition:.2s;}
+.print-kit-btn:hover{background:var(--earth);transform:translateY(-2px);}
+
+/* ── BURNOUT PLAN ── */
+.bp-section{margin-bottom:20px;}
+.bp-label{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--sage);font-weight:700;margin-bottom:8px;}
+.bp-textarea{width:100%;border:2px solid var(--sage-pale);border-radius:12px;padding:12px;font-family:'Nunito',sans-serif;font-size:14px;line-height:1.6;outline:none;resize:vertical;min-height:70px;background:white;}
+.bp-textarea:focus{border-color:var(--sage-light);}
+.bp-signs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;}
+.bp-sign{border:2px solid var(--sage-pale);background:white;border-radius:10px;padding:7px 14px;font-size:13px;cursor:pointer;transition:.2s;}
+.bp-sign.sel{background:var(--blush-deep);color:white;border-color:var(--blush-deep);}
+.save-btn{background:var(--forest);color:white;border:none;padding:14px 24px;border-radius:12px;font-family:'Nunito',sans-serif;font-size:15px;font-weight:700;cursor:pointer;width:100%;transition:.2s;margin-top:8px;}
+.save-btn:hover{background:#2d5236;}
+.saved-notice{background:var(--sage-pale);color:var(--forest);border-radius:10px;padding:10px 16px;font-size:13px;font-weight:700;text-align:center;margin-top:10px;display:none;}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.card,.room-card{animation:fadeUp .35s ease both;}
+
+/* ════════════════ PRINT ════════════════ */
+@media print{
+  .top-bar,.nav-tabs,.icon-btn,.nav-tab{display:none!important;}
+  body{background:white;color:black;font-size:12pt;}
+  .screen{display:block!important;min-height:auto;}
+  .content{padding:12pt;max-width:100%;}
+  .card{box-shadow:none!important;border:1.5pt solid #ccc!important;page-break-inside:avoid;margin-bottom:10pt;}
+  .room-grid{grid-template-columns:repeat(2,1fr);}
+  .room-card{box-shadow:none!important;border:1.5pt solid #ccc!important;cursor:default;pointer-events:none;}
+  .quiz-opt,.dm-item,.t-btn,.slip-btn,.script-header,.copy-btn,.save-btn,.print-kit-btn,.add-done-btn{display:none!important;}
+  .done-input-wrap,.dm-custom-wrap{display:none!important;}
+  .dm-menu-output,.profile-result,.script-body{display:block!important;}
+  .hero::after{display:none;}
+  h1{font-size:20pt;}
+  .section-title{font-size:14pt;}
+  @page{margin:18mm;}
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════
+     MAIN SCREEN
+════════════════════════════════════ -->
+<div id="main" class="screen active">
+
+  <div class="top-bar">
+    <div>
+      <div class="top-logo">🌿 Sanctuary Home Pack</div>
+      <div class="top-sub">NovaHEART Hub · ADHD Mums</div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" onclick="window.print()">🖨️ Print</button>
+    </div>
+  </div>
+
+  <div class="nav-tabs" id="navTabs">
+    <button class="nav-tab active"   onclick="switchTab('welcome')">🏠 Welcome</button>
+    <button class="nav-tab"          onclick="switchTab('profile')">🧠 My Profile</button>
+    <button class="nav-tab"          onclick="switchTab('rooms')">🚪 Room Setup</button>
+    <button class="nav-tab"          onclick="switchTab('wfh')">💻 WFH Space</button>
+    <button class="nav-tab"          onclick="switchTab('garden')">🌿 Garden</button>
+    <button class="nav-tab"          onclick="switchTab('dopamine')">⚡ Dopamine Menu</button>
+    <button class="nav-tab"          onclick="switchTab('donelist')">✅ Done List</button>
+    <button class="nav-tab"          onclick="switchTab('unmask')">🎭 Unmasking</button>
+    <button class="nav-tab"          onclick="switchTab('burnout')">💛 Burnout Plan</button>
+    <button class="nav-tab"          onclick="switchTab('scripts')">💬 Help Scripts</button>
+    <button class="nav-tab"          onclick="switchTab('printkit')">🖨️ Print Kit</button>
+  </div>
+
+  <!-- ──── TAB: WELCOME ──── -->
+  <div id="tab-welcome" class="content tab-content" style="display:block">
+    <div class="hero">
+      <div class="badge">NovaHEART Hub · Mum's Survival Guide</div>
+      <h1>Your Sanctuary<br><em>Home Pack</em></h1>
+      <p>This is your personal guide to setting up a home that works <em>with</em> your ADHD brain — not against it. Room by room. Sense by sense. Step by step. No overwhelm. Just one small thing at a time.</p>
+    </div>
+
+    <div class="section-title"><span>📖</span> How to use this pack</div>
+    <div class="card accent-sage">
+      <h3>Start with Your Sensory Profile</h3>
+      <p>Head to the <strong>My Profile</strong> tab first. A short quiz helps you understand whether you're a <em>seeker</em>, a <em>avoider</em>, or somewhere in between — this shapes everything else in the pack.</p>
+    </div>
+    <div class="card accent-gold">
+      <h3>Then set up one room at a time</h3>
+      <p>The <strong>Room Setup</strong> tab walks you through every space in your home — kitchen, bedroom, living room, bathroom, and your WFH desk. Each one has 5 practical, ADHD-friendly setup steps. One room per week is plenty.</p>
+    </div>
+    <div class="card accent-lav">
+      <h3>Use the daily tools every day</h3>
+      <p>The <strong>Done List</strong>, <strong>Dopamine Menu</strong>, and <strong>Unmasking</strong> tabs are your daily tools. Open them when you need a reset, a win, or permission to put something down.</p>
+    </div>
+    <div class="card accent-blush">
+      <h3>Your Burnout Blueprint is your safety net</h3>
+      <p>Fill out the <strong>Burnout Plan</strong> on a calm day so it's ready when you need it most. You won't have to think — you'll just follow your own instructions.</p>
+    </div>
+
+    <div class="section-title"><span>💡</span> The core idea</div>
+    <div class="card">
+      <p style="font-family:'Playfair Display',serif;font-size:16px;font-style:italic;color:var(--forest);line-height:1.8;">"Your home is not failing you. You have been trying to live in a neurotypical environment with an ADHD brain. We are going to change the environment — not you."</p>
+      <div class="pill-grid" style="margin-top:14px;">
+        <span class="pill">Biology over willpower</span>
+        <span class="pill blush">Curiosity over shame</span>
+        <span class="pill gold">Small steps. Real wins.</span>
+        <span class="pill lav">One next thing</span>
+      </div>
+    </div>
+
+    <div class="card accent-sky" style="background:var(--sky-pale);">
+      <h3>🌟 This week's quick win</h3>
+      <p>Before you do anything else: pick <strong>one surface</strong> in your home that causes you stress when you see it. Just one. Put a cloth over it. A plant in front of it. Move it. Remove it. You have permission to solve the feeling, not perform the fix.</p>
+    </div>
+  </div>
+
+  <!-- ──── TAB: SENSORY PROFILE ──── -->
+  <div id="tab-profile" class="content tab-content" style="display:none">
+    <div class="hero" style="background:linear-gradient(135deg,var(--lav-pale),#f4f0f8,#e8f0e8);">
+      <div class="badge">Module 1 · Your Sensory Profile</div>
+      <h1>What does your<br><em>brain actually need?</em></h1>
+      <p>This isn't a diagnosis. It's a quick map of your sensory nervous system so you can design your home around what actually helps you — not what looks nice in a magazine.</p>
+    </div>
+
+    <div id="quizForm">
+      <div class="section-title"><span>🧠</span> Quick Sensory Quiz</div>
+
+      <div class="quiz-q" id="q1">
+        <h4>1. When the house is quiet, you feel…</h4>
+        <div class="quiz-options">
+          <button class="quiz-opt" onclick="selectOpt(this,'q1','seek')">Uneasy — I need background noise or music to focus</button>
+          <button class="quiz-opt" onclick="selectOpt(this,'q1','avoid')">Relieved — silence helps my brain settle down</button>
+          <button class="quiz-opt" onclick="selectOpt(this,'q1','mixed')">It depends on the day and what I'm doing</button>
+        </div>
+      </div>
+
+      <div class="quiz-q" id="q2">
+        <h4>2. Bright overhead lighting makes you feel…</h4>
+        <div class="quiz-options">
+          <button class="quiz-opt" onclick="selectOpt(this,'q2','seek')">Fine — I like it bright and energised in here</button>
+          <button class="quiz-opt" onclick="selectOpt(this,'q2','avoid')">Buzzy and irritated — it's too much</button>
+          <button class="quiz-opt" onclick="selectOpt(this,'q2','mixed')">Neutral — I don't notice it much</button>
+        </div>
+      </div>
+
+      <div class="quiz-q" id="q3">
+        <h4>3. Clutter on your desk or surfaces…</h4>
+        <div class="quiz-options">
+          <button class="quiz-opt" onclick="selectOpt(this,'q3','seek')">Doesn't bother me — I actually work better surrounded by stuff</button>
+          <button class="quiz-opt" onclick="selectOpt(this,'q3','avoid')">Paralyses me — I can't think when things are messy</button>
+          <button class="quiz-opt" onclick="selectOpt(this,'q3','mixed')">Depends — small clutter fine, big clutter bad</button>
+        </div>
+      </div>
+
+      <div class="quiz-q" id="q4">
+        <h4>4. Strong smells (cooking, cleaning products, perfume) make you…</h4>
+        <div class="quiz-options">
+          <button class="quiz-opt" onclick="selectOpt(this,'q4','avoid')">Distracted or overwhelmed — smells affect my mood a lot</button>
+          <button class="quiz-opt" onclick="selectOpt(this,'q4','seek')">Energised or comforted — I actually use scents deliberately</button>
+          <button class="quiz-opt" onclick="selectOpt(this,'q4','mixed')">I barely notice smells unless they're very strong</button>
+        </div>
+      </div>
+
+      <div class="quiz-q" id="q5">
+        <h4>5. When you need to focus, your body wants to…</h4>
+        <div class="quiz-options">
+          <button class="quiz-opt" onclick="selectOpt(this,'q5','seek')">Move — fidget, walk around, tap, pace</button>
+          <button class="quiz-opt" onclick="selectOpt(this,'q5','avoid')">Be completely still — any movement around me is distracting</button>
+          <button class="quiz-opt" onclick="selectOpt(this,'q5','mixed')">It shifts — some days I need to move, other days I need to be cocooned</button>
+        </div>
+      </div>
+
+      <div class="quiz-q" id="q6">
+        <h4>6. After a long day of managing the house and kids, you want to…</h4>
+        <div class="quiz-options">
+          <button class="quiz-opt" onclick="selectOpt(this,'q6','seek')">Do something — movement, creative, music, anything with input</button>
+          <button class="quiz-opt" onclick="selectOpt(this,'q6','avoid')">Disappear — low light, quiet, texture, minimal stimulation</button>
+          <button class="quiz-opt" onclick="selectOpt(this,'q6','mixed')">Both at different times — I can't predict which I'll need</button>
+        </div>
+      </div>
+
+      <button class="quiz-submit" onclick="submitProfile()">See My Sensory Profile →</button>
+    </div>
+
+    <div class="profile-result" id="profileResult">
+      <div class="profile-badge" id="profileBadge"></div>
+      <div class="card accent-sage" id="profileTips"></div>
+      <div class="card accent-gold">
+        <h3>🌟 Your home design principle</h3>
+        <p id="profilePrinciple"></p>
+      </div>
+      <button class="quiz-submit" onclick="resetProfile()" style="background:white;color:var(--forest);border:2px solid var(--sage-pale);box-shadow:none;margin-top:8px;">Retake Quiz</button>
+    </div>
+  </div>
+
+  <!-- ──── TAB: ROOM SETUP ──── -->
+  <div id="tab-rooms" class="content tab-content" style="display:none">
+    <div class="hero" style="background:linear-gradient(135deg,#e8f0e8,#f4f0e4);">
+      <div class="badge">Module 3 · Externalising the Executive</div>
+      <h1>Room-by-Room<br><em>Sanctuary Setup</em></h1>
+      <p>Each room has its own sensory demands. Tap a room to see exactly how to make it work for your ADHD brain — not against it.</p>
+    </div>
+
+    <div id="roomList">
+      <div class="room-grid">
+        <div class="room-card" style="--rc:#7aab8a" onclick="openRoom('kitchen')">
+          <span class="r-emoji">🍳</span>
+          <h4>The Kitchen</h4>
+          <p>Reduce decision fatigue. Make the doing easier than the avoiding.</p>
+        </div>
+        <div class="room-card" style="--rc:#c4a882" onclick="openRoom('living')">
+          <span class="r-emoji">🛋️</span>
+          <h4>Living Room</h4>
+          <p>A space to decompress — not perform tidiness for visitors.</p>
+        </div>
+        <div class="room-card" style="--rc:#9888c0" onclick="openRoom('bedroom')">
+          <span class="r-emoji">🛏️</span>
+          <h4>Bedroom</h4>
+          <p>Sleep is a non-negotiable ADHD medication. Protect this room.</p>
+        </div>
+        <div class="room-card" style="--rc:#7aaac0" onclick="openRoom('bathroom')">
+          <span class="r-emoji">🛁</span>
+          <h4>Bathroom</h4>
+          <p>Sensory reset station. Use it intentionally.</p>
+        </div>
+        <div class="room-card" style="--rc:#d09060" onclick="openRoom('hallway')">
+          <span class="r-emoji">🚪</span>
+          <h4>Hallway & Entry</h4>
+          <p>The transition zone. Build the cue that tells your brain "mode switch."</p>
+        </div>
+        <div class="room-card" style="--rc:#c07878" onclick="openRoom('kids')">
+          <span class="r-emoji">🧸</span>
+          <h4>Kids' Space</h4>
+          <p>Reduce your visual noise. Not a perfect room — a functional one.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="room-detail" id="roomDetail"></div>
+  </div>
+
+  <!-- ──── TAB: WFH ──── -->
+  <div id="tab-wfh" class="content tab-content" style="display:none">
+    <div class="hero" style="background:linear-gradient(135deg,#e4eff8,#f4f0fc,#e8f0e8);">
+      <div class="badge">Module 3 · Working From Home</div>
+      <h1>Your ADHD-Friendly<br><em>WFH Sanctuary</em></h1>
+      <p>Working from home with ADHD means the "office" is also the kitchen, the laundry, the school run debrief zone, and the place you try to decompress. Let's sort that.</p>
+    </div>
+
+    <div class="section-title"><span>🖥️</span> Desk Setup — The 5 Non-Negotiables</div>
+    <div class="card accent-sky">
+      <div class="setup-step"><div class="setup-num">1</div><div class="setup-body"><h4>Visual boundary = brain boundary</h4><p>Your desk needs a visual "frame" — something that signals WORK MODE. It could be a small plant, a coloured lamp, a specific mug that only comes out when you're working. When the lamp is on: work. When it's off: not work. This is stimulus discrimination. Your brain learns the difference.</p></div></div>
+      <div class="setup-step"><div class="setup-num">2</div><div class="setup-body"><h4>One screen rule — clear everything else</h4><p>Before you start work, clear the desk of everything that isn't for the task at hand. Not the whole room — just the desk surface. Five seconds. This is your "10-Second Transition Ritual."</p></div></div>
+      <div class="setup-step"><div class="setup-num">3</div><div class="setup-body"><h4>Fidget basket within arm's reach</h4><p>A small basket or tray with tactile items — a stress ball, a smooth stone, a textured cube, blu-tack, a hair tie. Having something to do with your hands is not a distraction. It regulates your nervous system so your brain can actually work.</p></div></div>
+      <div class="setup-step"><div class="setup-num">4</div><div class="setup-body"><h4>Headphones are non-negotiable</h4><p>Noise-cancelling or loop earplugs if you're a sensory-avoider. Music or brown noise if you're a sensory-seeker. The rule is: if it helps you work, it's work equipment. Full stop.</p></div></div>
+      <div class="setup-step"><div class="setup-num">5</div><div class="setup-body"><h4>Visual timer on the desk</h4><p>Not a phone timer (too many notifications). A physical visual timer with a moving red segment. This helps your brain "see" time passing — critical for ADHD time blindness. Use Pomodoros: 25 minutes on, 5 minutes off.</p></div></div>
+    </div>
+
+    <div class="section-title"><span>⏰</span> ADHD-Aligned WFH Day Structure</div>
+    <div class="card">
+      <div class="schedule-block"><div class="sb-time">8:30</div><div class="sb-body"><h4>Transition ritual</h4><p>Specific scent / lamp on / desk cleared. Signals brain: work mode begins.</p><span class="sb-tag">🔑 Non-negotiable</span></div></div>
+      <div class="schedule-block"><div class="sb-time">8:35–9:00</div><div class="sb-body"><h4>The One Priority Task</h4><p>NOT the easiest task. The task with the hardest consequence if not done. Write it on a sticky note the night before so there's no decision fatigue in the morning.</p><span class="sb-tag">⚡ High dopamine</span></div></div>
+      <div class="schedule-block"><div class="sb-time">9:00–10:30</div><div class="sb-body"><h4>Deep Work Block</h4><p>Phone face-down. Notifications off. Pomodoro timer running. This is the peak cortisol window — use it.</p><span class="sb-tag">🧠 Focus window</span></div></div>
+      <div class="schedule-block"><div class="sb-time">10:30</div><div class="sb-body"><h4>Dopamine Break</h4><p>5–10 minutes from your Dopamine Menu. Not optional. This is biological regulation, not reward.</p><span class="sb-tag">🌿 Reset required</span></div></div>
+      <div class="schedule-block"><div class="sb-time">10:40–12:30</div><div class="sb-body"><h4>Admin / Communication block</h4><p>Emails, messages, scheduling. Lower-demand tasks that benefit from a slightly looser focus state.</p><span class="sb-tag">📋 Admin mode</span></div></div>
+      <div class="schedule-block"><div class="sb-time">12:30</div><div class="sb-body"><h4>Full reset lunch</h4><p>Away from the desk. Outside if possible. Movement. Eat actual food. 30 minutes minimum.</p><span class="sb-tag">🌳 Outside counts</span></div></div>
+      <div class="schedule-block"><div class="sb-time">1:15–3:00</div><div class="sb-body"><h4>Second work block</h4><p>Creative or connective tasks work better in the afternoon for many ADHD brains. Experiment with what fits here.</p><span class="sb-tag">🎨 Post-lunch shift</span></div></div>
+      <div class="schedule-block"><div class="sb-time">3:00</div><div class="sb-body"><h4>Shutdown ritual</h4><p>Write tomorrow's One Priority Task on a sticky note. Close all tabs. Lamp off. Desk cleared. Brain: not-work mode. This transition matters more than you think.</p><span class="sb-tag">🔑 Non-negotiable</span></div></div>
+    </div>
+
+    <div class="card accent-blush">
+      <h3>🚨 The Mum-Interrupt Problem</h3>
+      <p>ADHD brains lose significantly more focus from interruptions than neurotypical brains and take longer to re-enter deep work. This isn't weakness — it's biology. Some practical tools:</p>
+      <ul style="margin-top:10px;">
+        <li>A physical signal on your door — red card / headphones on = do not interrupt</li>
+        <li>A "parking lot" sticky note pad on your desk — when a thought interrupts you, write it down and return to work. Don't act on it now.</li>
+        <li>Negotiate "protected hours" with everyone in the house — even 90 minutes of uninterrupted time makes an enormous difference</li>
+        <li>If interrupted: use your sensory cue (scent, touch, visual) to re-enter work mode. Don't try to just think yourself back in.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ──── TAB: GARDEN ──── -->
+  <div id="tab-garden" class="content tab-content" style="display:none">
+    <div class="hero" style="background:linear-gradient(135deg,#deeee8,#f4ece0,#e4eef8);">
+      <div class="badge">Module 2 · Biology Over Willpower</div>
+      <h1>Your Garden as<br><em>Nervous System Reset</em></h1>
+      <p>Nature is not a luxury. For ADHD brains, access to green space measurably reduces executive dysfunction, cortisol, and the "wall of awful." Your garden — however small — is a clinical tool.</p>
+    </div>
+
+    <div class="section-title"><span>🌿</span> Setting up your outdoor sanctuary</div>
+
+    <div class="card accent-sage">
+      <div class="setup-step"><div class="setup-num">1</div><div class="setup-body"><h4>Create one "default destination" outside</h4><p>Pick one specific spot outside where you will go when overwhelmed. A chair, a step, a specific part of the garden. Make it real and physical — add a blanket, a candle, a specific mug you only use there. When your nervous system is in alarm, you don't want to decide where to go. The spot decides for you.</p></div></div>
+      <div class="setup-step"><div class="setup-num">2</div><div class="setup-body"><h4>Reduce the barrier to getting outside</h4><p>Keep outdoor shoes at the back door — always. Not upstairs, not in the cupboard. Right at the door. The fewer decisions between you and outside, the more often you'll actually go. This is environmental design, not motivation.</p></div></div>
+      <div class="setup-step"><div class="setup-num">3</div><div class="setup-body"><h4>Add one scent anchor</h4><p>Lavender, rosemary, mint, or any herb near your door or default seat. Scent is the fastest route to the nervous system. Having a specific outdoor scent that belongs to your calm space trains your brain: "this smell = safety."</p></div></div>
+      <div class="setup-step"><div class="setup-num">4</div><div class="setup-body"><h4>Texture matters more than aesthetics</h4><p>Put one textured object in your outdoor space — a smooth stone, a rough wooden surface, a pot you can press your palms against. Tactile grounding interrupts rumination faster than thought-based strategies.</p></div></div>
+      <div class="setup-step"><div class="setup-num">5</div><div class="setup-body"><h4>The 5-minute rule for outside</h4><p>You don't need to "garden." You don't need to exercise. You need five minutes where the sky is above you and a screen is not in your face. That's the whole prescription. The Sanctuary Garden Quest app can guide the rest.</p></div></div>
+    </div>
+
+    <div class="section-title"><span>🌱</span> Sensory zones for your garden</div>
+    <div class="card accent-earth">
+      <h3>🔇 The Quiet Zone</h3>
+      <p>One spot away from noise — neighbours, traffic, the house. A chair with its back to the house, in a corner, under a tree. Even in a small garden you can create a pocket of quiet. This is your decompression seat.</p>
+    </div>
+    <div class="card accent-sage">
+      <h3>👐 The Tactile Zone</h3>
+      <p>A small patch where you can touch things — herbs, pebbles, textured bark, a raised bed of soil. Running your hands through soil literally reduces stress hormones. You don't need to grow anything. The touching is the point.</p>
+    </div>
+    <div class="card accent-sky">
+      <h3>👁️ The Movement Zone</h3>
+      <p>Somewhere you can pace, stretch, do yoga, or just walk in a circle without feeling silly. A flat open patch. Even 4–5 paces is enough for a "walking reset" when your thoughts are stuck on a loop.</p>
+    </div>
+    <div class="card accent-gold">
+      <h3>🌸 The Sensory Shelf</h3>
+      <p>A window ledge, a step, or a shelf near the door where you keep your outdoor reset kit: a small pot of lavender, a smooth stone, a jar of water, and one note that says "breathe." Everything your nervous system needs, in one spot, outside.</p>
+    </div>
+
+    <div class="section-title"><span>💊</span> Nature as ADHD medicine — the evidence</div>
+    <div class="card">
+      <p>Studies consistently show that even 20 minutes in green space reduces cortisol and improves executive function in adults with ADHD — equivalent to the effect of a low dose of stimulant medication. This isn't wellness language. It's biology. Your nervous system is designed for nature exposure. Modern life removed it. We're putting it back.</p>
+      <div class="pill-grid" style="margin-top:14px;">
+        <span class="pill">20 min = measurable change</span>
+        <span class="pill gold">Reduces cortisol</span>
+        <span class="pill lav">Improves working memory</span>
+        <span class="pill sky">Lowers emotional reactivity</span>
+      </div>
+    </div>
+
+    <div class="card accent-blush">
+      <h3>🌿 Use with the Sanctuary Garden Quest app</h3>
+      <p>The Sanctuary Garden Quest gives you 20 guided outdoor resets designed specifically for ADHD brains — all sensory, all low-demand, all self-contained. They pair perfectly with the garden setup above. Download it separately from your NovaHEART Hub.</p>
+    </div>
+  </div>
+
+  <!-- ──── TAB: DOPAMINE MENU ──── -->
+  <div id="tab-dopamine" class="content tab-content" style="display:none">
+    <div class="hero" style="background:linear-gradient(135deg,#fff8e8,#e8f8e8,#f8e8f8);">
+      <div class="badge">Module 2 · Biology Over Willpower</div>
+      <h1>Build Your<br><em>Dopamine Menu</em></h1>
+      <p>This is not a treat list. This is a biological regulation toolkit. When your brain hits a wall, these are the 5-minute resets that change your neurochemistry. Tap everything that works for you.</p>
+    </div>
+
+    <div class="section-title"><span>🎵</span> Sound & Music</div>
+    <div class="dm-category">
+      <div class="dm-items" id="dm-sound">
+        <button class="dm-item" onclick="toggleDM(this,'🎵 One favourite song on loud')">🎵 One favourite song on loud</button>
+        <button class="dm-item" onclick="toggleDM(this,'🎧 Brown noise or lo-fi')">🎧 Brown noise or lo-fi</button>
+        <button class="dm-item" onclick="toggleDM(this,'🎤 Sing or hum something')">🎤 Sing or hum something</button>
+        <button class="dm-item" onclick="toggleDM(this,'🔇 Complete silence (earplugs in)')">🔇 Complete silence (earplugs in)</button>
+        <button class="dm-item" onclick="toggleDM(this,'🌧️ Rain sounds or nature audio')">🌧️ Rain sounds</button>
+      </div>
+    </div>
+
+    <div class="section-title"><span>🏃</span> Body & Movement</div>
+    <div class="dm-category">
+      <div class="dm-items" id="dm-move">
+        <button class="dm-item" onclick="toggleDM(this,'🕺 Dance to one song')">🕺 Dance to one song</button>
+        <button class="dm-item" onclick="toggleDM(this,'🚶 Walk outside for 5 minutes')">🚶 Walk outside 5 min</button>
+        <button class="dm-item" onclick="toggleDM(this,'💪 10 star jumps or stretches')">💪 10 star jumps or stretches</button>
+        <button class="dm-item" onclick="toggleDM(this,'🧘 Legs up the wall for 3 minutes')">🧘 Legs up the wall</button>
+        <button class="dm-item" onclick="toggleDM(this,'🤸 Shake out hands and shoulders')">🤸 Shake out hands & shoulders</button>
+        <button class="dm-item" onclick="toggleDM(this,'🫶 Self-hug — tight squeeze for 10 seconds')">🫶 Self-hug squeeze</button>
+      </div>
+    </div>
+
+    <div class="section-title"><span>🌿</span> Sensory & Grounding</div>
+    <div class="dm-category">
+      <div class="dm-items" id="dm-sense">
+        <button class="dm-item" onclick="toggleDM(this,'🧊 Cold glass of water on wrists')">🧊 Cold water on wrists</button>
+        <button class="dm-item" onclick="toggleDM(this,'🌸 Smell something you love')">🌸 Smell something you love</button>
+        <button class="dm-item" onclick="toggleDM(this,'🪨 Hold a smooth stone or stress ball')">🪨 Hold a smooth stone</button>
+        <button class="dm-item" onclick="toggleDM(this,'☕ Warm drink, hands around the mug')">☕ Warm drink, hands on mug</button>
+        <button class="dm-item" onclick="toggleDM(this,'🌿 Step outside for fresh air')">🌿 Step outside briefly</button>
+        <button class="dm-item" onclick="toggleDM(this,'🛁 Splash cold water on face')">🛁 Cold water on face</button>
+        <button class="dm-item" onclick="toggleDM(this,'🕯️ Light a candle and watch it')">🕯️ Light a candle, watch it</button>
+      </div>
+    </div>
+
+    <div class="section-title"><span>✨</span> Creative & Micro-Joy</div>
+    <div class="dm-category">
+      <div class="dm-items" id="dm-create">
+        <button class="dm-item" onclick="toggleDM(this,'✏️ Doodle for 3 minutes')">✏️ Doodle 3 minutes</button>
+        <button class="dm-item" onclick="toggleDM(this,'📸 Take one photo of something beautiful')">📸 One beautiful photo</button>
+        <button class="dm-item" onclick="toggleDM(this,'💌 Text someone something kind')">💌 Text someone something kind</button>
+        <button class="dm-item" onclick="toggleDM(this,'🌱 Water a plant')">🌱 Water a plant</button>
+        <button class="dm-item" onclick="toggleDM(this,'📖 Read one page of something I enjoy')">📖 One page of a good book</button>
+        <button class="dm-item" onclick="toggleDM(this,'🍫 One piece of chocolate, slowly')">🍫 One piece of chocolate, slowly</button>
+      </div>
+    </div>
+
+    <div class="section-title"><span>➕</span> Add your own</div>
+    <div class="dm-custom-wrap">
+      <input class="dm-custom-input" id="dmCustomInput" placeholder="Your own reset activity…" />
+      <button class="dm-add-btn" onclick="addCustomDM()">+ Add</button>
+    </div>
+
+    <div style="margin-top:20px;">
+      <button onclick="buildDMMenu()" style="background:var(--gold);color:white;border:none;padding:16px 24px;border-radius:14px;font-family:'Nunito',sans-serif;font-size:16px;font-weight:700;cursor:pointer;width:100%;box-shadow:var(--shadow);">🌟 Build My Dopamine Menu →</button>
+    </div>
+
+    <div class="dm-menu-output" id="dmOutput">
+      <h4>⚡ Your Personal Dopamine Menu</h4>
+      <p style="font-size:13px;color:#5a5030;margin-bottom:12px;">When you hit a wall — pick any one of these. It's a 5-minute biology reset, not a reward you have to earn.</p>
+      <ul id="dmList"></ul>
+      <div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(201,168,76,.2);">
+        <button class="print-kit-btn" style="margin-bottom:0;" onclick="window.print()">🖨️ Print My Dopamine Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ──── TAB: DONE LIST ──── -->
+  <div id="tab-donelist" class="content tab-content" style="display:none">
+    <div class="hero" style="background:linear-gradient(135deg,#e8f0e8,#f8f4e4);">
+      <div class="badge">Module 4 · Ending the Chore War</div>
+      <h1>Your Daily<br><em>Done List</em></h1>
+      <p>You did more today than you think. This replaces the to-do list with evidence of what actually happened. Add things as you do them — or add the things you already did today. Start now.</p>
+    </div>
+
+    <div class="done-summary" id="doneSummary">
+      <div class="ds-count" id="doneCount">0</div>
+      <p>things done today. That's real. That counts.</p>
+    </div>
+
+    <div class="done-input-wrap">
+      <input class="done-input" id="doneInput" placeholder="I just did…" onkeydown="if(event.key==='Enter')addDone()" />
+      <button class="add-done-btn" onclick="addDone()">+ Add</button>
+    </div>
+
+    <div id="doneList">
+      <div class="done-empty">Nothing yet — but you will. Add the first thing you did today.<br>Made tea? Counts. Got dressed? Counts. Read this? Counts.</div>
+    </div>
+
+    <div class="card accent-gold" style="margin-top:20px;">
+      <h3>💡 Why the Done List works</h3>
+      <p>ADHD working memory means your brain literally cannot hold evidence of progress. The "I did nothing today" feeling is not laziness — it's a storage failure. The Done List externalises your evidence so your brain can see it. Visually. Right now. On the screen.</p>
+      <div class="pill-grid" style="margin-top:12px;">
+        <span class="pill">Corrects negative appraisal</span>
+        <span class="pill gold">Builds dopamine momentum</span>
+        <span class="pill lav">Replaces shame with data</span>
+      </div>
+    </div>
+
+    <div class="card accent-sage" style="margin-top:0;">
+      <h3>🌟 Quick wins that always count</h3>
+      <div class="pill-grid">
+        <span class="pill">Got up</span><span class="pill">Made food</span><span class="pill">Got dressed</span>
+        <span class="pill">Drank water</span><span class="pill">Took meds</span><span class="pill">Sent one message</span>
+        <span class="pill">Went outside</span><span class="pill">Breathed slowly</span><span class="pill">Read one page</span>
+        <span class="pill">Said something kind</span><span class="pill">Kept a child alive</span><span class="pill">Opened a window</span>
+      </div>
+      <p style="margin-top:12px;font-size:13px;font-style:italic;">Tap any of these to add it to your Done List →</p>
+      <div class="pill-grid" style="margin-top:8px;">
+        <button onclick="quickAdd('Got up today')" class="pill" style="cursor:pointer;border:none;">+ Got up</button>
+        <button onclick="quickAdd('Made food')" class="pill" style="cursor:pointer;border:none;">+ Made food</button>
+        <button onclick="quickAdd('Got dressed')" class="pill" style="cursor:pointer;border:none;">+ Got dressed</button>
+        <button onclick="quickAdd('Drank water')" class="pill" style="cursor:pointer;border:none;">+ Drank water</button>
+        <button onclick="quickAdd('Went outside')" class="pill" style="cursor:pointer;border:none;">+ Outside</button>
+        <button onclick="quickAdd('Took my medication')" class="pill" style="cursor:pointer;border:none;">+ Meds</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ──── TAB: UNMASKING ──── -->
+  <div id="tab-unmask" class="content tab-content" style="display:none">
+    <div class="hero" style="background:linear-gradient(135deg,#fce8f0,#f4e8fc,#e8f4fc);">
+      <div class="badge">Module 1 · The Invisible Backpack</div>
+      <h1>The Unmasking<br><em>Minute</em></h1>
+      <p>Much of ADHD exhaustion comes from performing normality. These are the things you do to look like a "good mum" or a "together person" — at enormous cost to your actual energy. Let's identify what you can put down.</p>
+    </div>
+
+    <div class="section-title"><span>🎭</span> Permission Slips</div>
+    <p style="font-size:14px;color:var(--sage);margin-bottom:16px;line-height:1.6;">These are official permissions. Tick the ones you're giving yourself today. You don't have to do all of them. One is enough.</p>
+
+    <div class="slip">
+      <div class="slip-stamp">PERMISSION GRANTED</div>
+      <h4>The Unfolded Laundry</h4>
+      <p>Clean clothes go in the basket. No one folds them. The Laundry Basket Method is a legitimate ADHD accommodation — not a failure of domestic standards.</p>
+      <button class="slip-btn" id="slip1" onclick="grantSlip('slip1')">Grant this permission</button>
+    </div>
+    <div class="slip">
+      <div class="slip-stamp">PERMISSION GRANTED</div>
+      <h4>The Imperfect Kitchen</h4>
+      <p>The dishes don't have to be done before bed. The counters don't have to be wiped tonight. "Good enough" is a legitimate standard when your executive function is depleted.</p>
+      <button class="slip-btn" id="slip2" onclick="grantSlip('slip2')">Grant this permission</button>
+    </div>
+    <div class="slip">
+      <div class="slip-stamp">PERMISSION GRANTED</div>
+      <h4>Screen Time for the Kids</h4>
+      <p>On a hard ADHD day, managing the children's entertainment with a screen so you can regulate yourself is responsible parenting. A regulated parent is worth more than a screen-free hour.</p>
+      <button class="slip-btn" id="slip3" onclick="grantSlip('slip3')">Grant this permission</button>
+    </div>
+    <div class="slip">
+      <div class="slip-stamp">PERMISSION GRANTED</div>
+      <h4>The Cancelled Plan</h4>
+      <p>Saying no to social commitments that will cost you more than they give you is not being antisocial. It is managing your energy budget responsibly. Your family needs you more than your friend needs you at the baby shower.</p>
+      <button class="slip-btn" id="slip4" onclick="grantSlip('slip4')">Grant this permission</button>
+    </div>
+    <div class="slip">
+      <div class="slip-stamp">PERMISSION GRANTED</div>
+      <h4>The Unread Emails</h4>
+      <p>The inbox does not have to be at zero. A 48-hour response window is not rude — it is realistic. Put an auto-reply on if it helps. The emails will still be there when you're resourced.</p>
+      <button class="slip-btn" id="slip5" onclick="grantSlip('slip5')">Grant this permission</button>
+    </div>
+    <div class="slip">
+      <div class="slip-stamp">PERMISSION GRANTED</div>
+      <h4>The Messy Coffee Table</h4>
+      <p>If the coffee table is covered in things, it's covered in things. The visual noise might bother you — but you can cover it with a cloth, not spend 45 minutes "finally sorting it out" when you're already empty.</p>
+      <button class="slip-btn" id="slip6" onclick="grantSlip('slip6')">Grant this permission</button>
+    </div>
+
+    <div class="section-title"><span>🎒</span> Identify your Invisible Backpack</div>
+    <div class="card accent-blush">
+      <h3>Tasks you do only for "the performance"</h3>
+      <p style="margin-bottom:14px;">Tick anything you do more for how it looks than for how it actually helps your family:</p>
+      <div id="maskList">
+        <div class="mask-item"><div class="mask-cb" id="m1" onclick="toggleMask('m1','mt1')">　</div><div class="mask-text" id="mt1">Perfectly making the beds every morning</div></div>
+        <div class="mask-item"><div class="mask-cb" id="m2" onclick="toggleMask('m2','mt2')">　</div><div class="mask-text" id="mt2">Having matching towels or coordinated decor</div></div>
+        <div class="mask-item"><div class="mask-cb" id="m3" onclick="toggleMask('m3','mt3')">　</div><div class="mask-text" id="mt3">Cooking from scratch every single night</div></div>
+        <div class="mask-item"><div class="mask-cb" id="m4" onclick="toggleMask('m4','mt4')">　</div><div class="mask-text" id="mt4">Attending every school event even when empty</div></div>
+        <div class="mask-item"><div class="mask-cb" id="m5" onclick="toggleMask('m5','mt5')">　</div><div class="mask-text" id="mt5">Responding to messages immediately</div></div>
+        <div class="mask-item"><div class="mask-cb" id="m6" onclick="toggleMask('m6','mt6')">　</div><div class="mask-text" id="mt6">Pretending everything is fine to other parents</div></div>
+        <div class="mask-item"><div class="mask-cb" id="m7" onclick="toggleMask('m7','mt7')">　</div><div class="mask-text" id="mt7">Irononing things that will just get crumpled again</div></div>
+        <div class="mask-item"><div class="mask-cb" id="m8" onclick="toggleMask('m8','mt8')">　</div><div class="mask-text" id="mt8">Having a "presentable" front room at all times</div></div>
+      </div>
+    </div>
+
+    <div class="card accent-sage" style="margin-top:0;">
+      <h3>💬 Reframe your self-talk</h3>
+      <p style="margin-bottom:12px;">When you notice an "I should…" thought, try replacing it with one of these:</p>
+      <div style="margin-top:10px;">
+        <div style="background:var(--sage-pale);border-radius:10px;padding:12px 14px;margin-bottom:8px;font-size:14px;line-height:1.6;">❌ <em>"I'm a mess"</em> → ✅ <strong>"I am experiencing executive alarm. My brain is processing more than it can hold right now."</strong></div>
+        <div style="background:var(--sage-pale);border-radius:10px;padding:12px 14px;margin-bottom:8px;font-size:14px;line-height:1.6;">❌ <em>"I'm lazy"</em> → ✅ <strong>"My dopamine system is depleted. I need a biological reset, not a lecture from myself."</strong></div>
+        <div style="background:var(--sage-pale);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.6;">❌ <em>"Other mums manage fine"</em> → ✅ <strong>"Other mums don't have my brain. And most of them are struggling too."</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ──── TAB: BURNOUT PLAN ──── -->
+  <div id="tab-burnout" class="content tab-content" style="display:none">
+    <div class="hero" style="background:linear-gradient(135deg,#fff8e8,#fce8e8,#e8f4fc);">
+      <div class="badge">Module 5 · The Village</div>
+      <h1>Your Personal<br><em>Burnout Blueprint</em></h1>
+      <p>Fill this in on a <strong>calm day</strong>. It's your survival instructions for when you're in the thick of it and can't think straight. Written by you, for you.</p>
+    </div>
+
+    <div class="card accent-blush">
+      <h3>⚠️ My Early Warning Signs</h3>
+      <p style="margin-bottom:12px;">Tick the signs that show up first when burnout is building:</p>
+      <div class="bp-signs" id="bpSigns">
+        <button class="bp-sign" onclick="toggleSign(this)">Forgetting words mid-sentence</button>
+        <button class="bp-sign" onclick="toggleSign(this)">Everything feels too loud</button>
+        <button class="bp-sign" onclick="toggleSign(this)">Starting tasks, not finishing them</button>
+        <button class="bp-sign" onclick="toggleSign(this)">Crying for no obvious reason</button>
+        <button class="bp-sign" onclick="toggleSign(this)">Snapping at the kids more</button>
+        <button class="bp-sign" onclick="toggleSign(this)">Avoiding the phone completely</button>
+        <button class="bp-sign" onclick="toggleSign(this)">Not eating or eating too much</button>
+        <button class="bp-sign" onclick="toggleSign(this)">Can't make any decisions</button>
+        <button class="bp-sign" onclick="toggleSign(this)">Dreading everyone coming home</button>
+        <button class="bp-sign" onclick="toggleSign(this)">Scrolling for hours without choosing anything</button>
+        <button class="bp-sign" onclick="toggleSign(this)">Sleep problems getting worse</button>
+        <button class="bp-sign" onclick="toggleSign(this)">Skin crawling / sensory sensitivity spiking</button>
+      </div>
+    </div>
+
+    <div class="card accent-gold">
+      <h3>📋 What to DROP first on a burnout day</h3>
+      <div class="bp-section">
+        <div class="bp-label">The first three things I drop when the alarm goes off:</div>
+        <textarea class="bp-textarea" id="bp1" placeholder="e.g. Cooking a proper dinner / Checking work emails / Answering social messages">{{ saved }}</textarea>
+      </div>
+    </div>
+
+    <div class="card accent-sage">
+      <h3>🌿 My immediate reset steps (in order)</h3>
+      <div class="bp-section">
+        <div class="bp-label">What I do first when I notice burnout building:</div>
+        <textarea class="bp-textarea" id="bp2" placeholder="e.g. 1. Shoes on, step outside. 2. Cold water on wrists. 3. Text [name] that I'm struggling. 4. No screens for 20 min."></textarea>
+      </div>
+    </div>
+
+    <div class="card accent-lav">
+      <h3>💬 Who I can call / text (unmasked)</h3>
+      <div class="bp-section">
+        <div class="bp-label">The person who doesn't need me to pretend I'm okay:</div>
+        <textarea class="bp-textarea" id="bp3" placeholder="Name and what I can ask them for…" style="min-height:55px;"></textarea>
+      </div>
+    </div>
+
+    <div class="card accent-sky">
+      <h3>🧭 My helpful vs unhelpful strategies</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div>
+          <div class="bp-label" style="color:var(--forest);">✅ What actually helps me</div>
+          <textarea class="bp-textarea" id="bp4" placeholder="e.g. Going outside / cold water / one song / lying on the floor" style="min-height:80px;"></textarea>
+        </div>
+        <div>
+          <div class="bp-label" style="color:var(--blush-deep);">❌ What makes it worse</div>
+          <textarea class="bp-textarea" id="bp5" placeholder="e.g. Scrolling / wine / avoiding everyone / pushing through" style="min-height:80px;"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>💛 Normalising reminders — read these on a hard day</h3>
+      <div style="margin-top:10px;">
+        <div style="background:#fff8e8;border-radius:10px;padding:12px 14px;margin-bottom:8px;font-size:14px;line-height:1.6;border-left:3px solid var(--gold);">These feelings are a sign that things aren't fully processed yet — not that something is permanently wrong with me.</div>
+        <div style="background:#fff8e8;border-radius:10px;padding:12px 14px;margin-bottom:8px;font-size:14px;line-height:1.6;border-left:3px solid var(--gold);">ADHD burnout is real. It is a biological event, not a personal failure.</div>
+        <div style="background:#fff8e8;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.6;border-left:3px solid var(--gold);">I have come through every hard day before this one. I have the tools: the step outside, the cold water, the one text.</div>
+      </div>
+    </div>
+
+    <button class="save-btn" onclick="saveBurnout()">💾 Save My Blueprint</button>
+    <div class="saved-notice" id="savedNotice">✓ Saved — your blueprint is stored on this device</div>
+  </div>
+
+  <!-- ──── TAB: HELP SCRIPTS ──── -->
+  <div id="tab-scripts" class="content tab-content" style="display:none">
+    <div class="hero" style="background:linear-gradient(135deg,var(--lav-pale),#f4eef8);">
+      <div class="badge">Module 5 · The Village</div>
+      <h1>Request for Help<br><em>Scripts</em></h1>
+      <p>Many mums with ADHD struggle to ask for help because it feels like an admission of failure. These scripts are pre-written. You just copy, adjust, and send. No drafting from scratch when you're already empty.</p>
+    </div>
+
+    <div class="script-card">
+      <div class="script-header" onclick="toggleScript(this)">
+        <h4>💌 To a partner — taking over a task tonight</h4>
+        <span class="sarrow">▼</span>
+      </div>
+      <div class="script-body">
+        <div class="script-text">"Hey — I'm really at capacity today. My brain has genuinely run out of processing power. Could you take over [dinner / bath time / pick-up] tonight? I'm not being dramatic — I just need to do less to get back to okay. Thank you."</div>
+        <button class="copy-btn" onclick="copyScript(this, 'partner-task')">Copy to clipboard</button>
+      </div>
+    </div>
+
+    <div class="script-card">
+      <div class="script-header" onclick="toggleScript(this)">
+        <h4>📱 To a friend — I'm struggling today</h4>
+        <span class="sarrow">▼</span>
+      </div>
+      <div class="script-body">
+        <div class="script-text">"Hi — I'm having one of those ADHD days where everything feels too much. I don't need you to fix anything. I just wanted to tell someone real. Even just texting this helps. How are you doing?"</div>
+        <button class="copy-btn" onclick="copyScript(this, 'friend-struggling')">Copy to clipboard</button>
+      </div>
+    </div>
+
+    <div class="script-card">
+      <div class="script-header" onclick="toggleScript(this)">
+        <h4>🏫 To a school or nursery — needs more time</h4>
+        <span class="sarrow">▼</span>
+      </div>
+      <div class="script-body">
+        <div class="script-text">"Hi [name], I just wanted to let you know that things have been heavier than usual at home recently. I'm managing, but I may be a bit slower to respond to messages for the next week or two. I appreciate your understanding."</div>
+        <button class="copy-btn" onclick="copyScript(this, 'school')">Copy to clipboard</button>
+      </div>
+    </div>
+
+    <div class="script-card">
+      <div class="script-header" onclick="toggleScript(this)">
+        <h4>👨‍👩‍👧 To a partner — explaining an ADHD hard day</h4>
+        <span class="sarrow">▼</span>
+      </div>
+      <div class="script-body">
+        <div class="script-text">"I need to explain something about how my brain works on days like today. It's not that I don't care about the house / the kids / the plan. It's that my executive function — the part that organises, prioritises and starts tasks — has genuinely hit its limit. This isn't a mood. It's a neurological thing. The most helpful thing you can do right now is [specific thing]. Thank you for trying to understand."</div>
+        <button class="copy-btn" onclick="copyScript(this, 'partner-explain')">Copy to clipboard</button>
+      </div>
+    </div>
+
+    <div class="script-card">
+      <div class="script-header" onclick="toggleScript(this)">
+        <h4>👩 To yourself — on a very hard day</h4>
+        <span class="sarrow">▼</span>
+      </div>
+      <div class="script-body">
+        <div class="script-text">"You are not lazy. You are not failing. Your brain is working incredibly hard under a load that most people don't carry. You have kept everyone alive today. You have kept yourself going. That is not small. Rest is not a reward you earn — it is a biological requirement. Take it. You can carry on again when you've had some."</div>
+        <button class="copy-btn" onclick="copyScript(this, 'to-self')">Copy to clipboard</button>
+      </div>
+    </div>
+
+    <div class="script-card">
+      <div class="script-header" onclick="toggleScript(this)">
+        <h4>💻 To a client / employer — needing more time</h4>
+        <span class="sarrow">▼</span>
+      </div>
+      <div class="script-body">
+        <div class="script-text">"Hi [name], I wanted to flag that I need a couple more days on [task / project]. I've had some unexpected things land this week that have pushed timelines. I'll have it to you by [new date] — thank you for your understanding."</div>
+        <button class="copy-btn" onclick="copyScript(this, 'work')">Copy to clipboard</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ──── TAB: PRINT KIT ──── -->
+  <div id="tab-printkit" class="content tab-content" style="display:none">
+    <div class="hero" style="background:linear-gradient(135deg,#f8f4e8,#e8f8e8);">
+      <div class="badge">Analog Bridge · Take It Offline</div>
+      <h1>Your Print<br><em>Sanctuary Kit</em></h1>
+      <p>Everything in this pack can be printed and put on your fridge, pinned to your wall, or tucked in your bag. No screen needed when you're in the thick of it.</p>
+    </div>
+
+    <div class="section-title"><span>🖨️</span> Print individual sheets</div>
+
+    <button class="print-kit-btn" onclick="printSection('tab-donelist')">✅ Done List — Daily tracking sheet</button>
+    <button class="print-kit-btn" onclick="printSection('tab-dopamine')">⚡ Dopamine Menu — Fridge card</button>
+    <button class="print-kit-btn" onclick="printSection('tab-burnout')">💛 Burnout Blueprint — Keep somewhere safe</button>
+    <button class="print-kit-btn" onclick="printSection('tab-unmask')">🎭 Permission Slips — On the wall</button>
+    <button class="print-kit-btn" onclick="window.print()">🗂️ Print Everything</button>
+
+    <div class="section-title"><span>📌</span> Suggested display spots</div>
+    <div class="card accent-sage">
+      <ul>
+        <li><strong>Fridge door:</strong> Dopamine Menu + Done List + Quick Win reminders</li>
+        <li><strong>Desk / WFH space:</strong> WFH Schedule + One Priority sticky note + Transition ritual cue</li>
+        <li><strong>Bedside:</strong> Burnout Blueprint + Normalising reminders</li>
+        <li><strong>Back door:</strong> Garden sanctuary setup card + Shoes!</li>
+        <li><strong>Bathroom mirror:</strong> Reframe self-talk prompts + Permission Slips</li>
+      </ul>
+    </div>
+
+    <div class="card accent-gold">
+      <h3>💡 The Analog Bridge principle</h3>
+      <p>For ADHD brains in crisis, looking at a phone screen often adds stimulation rather than reducing it. A printed card on your wall can be seen without being chosen — it meets you where you are. Print is not old-fashioned. It's low-friction access to tools you need when your executive function is lowest.</p>
+    </div>
+  </div>
+
+</div><!-- end #main -->
+
+<script>
+// ═══════════════════════════════════════
+// TAB NAVIGATION
+// ═══════════════════════════════════════
+function switchTab(tab) {
+  document.querySelectorAll('.tab-content').forEach(t => t.style.display = 'none');
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + tab).style.display = 'block';
+  document.querySelectorAll('.nav-tab').forEach(btn => {
+    if (btn.getAttribute('onclick').includes("'" + tab + "'")) btn.classList.add('active');
+  });
+  window.scrollTo(0, 0);
+}
+
+// ═══════════════════════════════════════
+// ROOM DATA & ENGINE
+// ═══════════════════════════════════════
+const ROOMS = {
+  kitchen: {
+    name: 'The Kitchen', emoji: '🍳',
+    intro: 'The kitchen is often the most triggering room for ADHD mums — it has too many open loops, too much visual noise, and tasks with too many steps. We simplify it.',
+    color: '#7aab8a',
+    steps: [
+      { title: 'The Clear Counter Rule', body: 'Designate one — just one — counter surface as permanently clear. Everything else can be cluttered. But that one surface is always empty. It is your "zero state." When the kitchen overwhelms you, you clear just that surface. Your brain resets.' },
+      { title: 'Reduce decision clutter in the cupboards', body: 'Group by use, not category. "Morning things" in one place (cereal, coffee, bowl, mug). "Cooking things" in one place. You should never have to think or search when you\'re already in executive deficit. See it. Reach it. Use it.' },
+      { title: 'The Laundry Basket Method for dishes', body: 'One bowl of soapy water in the sink at all times. Things go in when dirty. You wash them when you have capacity — not because you "should." The goal is clean dishes, not performed dish hygiene. The method is whatever gets the dishes clean.' },
+      { title: 'Reduce the visual assault', body: 'Bin bags, cleaning products, stacks of post, school letters — anything you see every time you walk in that triggers a sense of failing. Put it in a box. A drawer. Behind something. "Out of sight" is not avoidance — it is environmental management.' },
+      { title: 'A sensory anchor for the kitchen', body: 'One scent (a candle, a plant, a dish soap you actually love the smell of) and one texture (a handle you like, a mat underfoot) that belongs specifically to this room. These cues tell your brain: this is the kitchen. I am here. I am okay.' }
+    ]
+  },
+  living: {
+    name: 'Living Room', emoji: '🛋️',
+    intro: 'The living room carries the weight of "how we look as a family." For ADHD mums, it\'s often the most performative room. Let\'s make it actually useful.',
+    color: '#c4a882',
+    steps: [
+      { title: 'The "good enough" baseline', body: 'Define a 5-minute version of "tidy enough." Not the magazine version. The version where you could sit in this room without your nervous system screaming. What needs to be off the floor? What needs to be roughly in one place? That\'s the standard. Nothing more.' },
+      { title: 'A decompression corner', body: 'One part of this room — a chair, a beanbag, a corner with a blanket — that is designated as your nervous system reset space. Not for working. Not for doom-scrolling. Just for being. Add a lamp on a dimmer, a blanket, and a fidget or grounding object.' },
+      { title: 'Reduce remote-control overwhelm', body: 'ADHD and TV remotes are a genuine friction point. A remote caddy (even a cup) in one consistent place means you spend zero seconds looking for the remote. One less open loop. One less micro-stressor. It adds up.' },
+      { title: 'Toy containment, not elimination', body: 'You do not need a tidy living room. You need toys in one area. A large basket or defined zone where toys live (even if they\'re everywhere within it) reduces the "overwhelm of things everywhere" without requiring perfect tidiness.' },
+      { title: 'Soft lighting is not optional', body: 'Overhead lighting is often an ADHD sensory enemy. Replace one overhead bulb with a lamp. Add one dimmer switch. The ability to reduce light intensity is a direct nervous system intervention. It should not feel like a luxury.' }
+    ]
+  },
+  bedroom: {
+    name: 'Bedroom', emoji: '🛏️',
+    intro: 'Sleep is the most important ADHD intervention. Before medication, before therapy — sleep. Your bedroom must be protected. This is not optional.',
+    color: '#9888c0',
+    steps: [
+      { title: 'Remove every work item from the bedroom', body: 'Laptop, school bags, paperwork, laundry baskets, things you "need to deal with." Even visual reminders of undone tasks activate the ADHD brain\'s stress response. Your bedroom is the one room where open loops are not allowed in.' },
+      { title: 'Temperature and darkness are non-negotiable', body: 'ADHD brains are highly sensitive to temperature. Cooler is almost always better for sleep onset. Blackout blinds are not a luxury — they\'re sleep medicine. Even tape over blinking standby lights if they bother you. Your brain is not being dramatic.' },
+      { title: 'A wind-down sensory cue', body: 'Pick one scent (lavender, chamomile) and one texture (a specific pillow case, a weighted blanket) that you only use at bedtime. After enough repetitions, these cues signal sleep to your nervous system before you even lie down. This is sleep conditioning for ADHD brains.' },
+      { title: 'Phone outside the room — or at minimum face-down', body: 'The bedside phone is the number one ADHD sleep thief. The dopamine loop of one more scroll is genuinely harder for ADHD brains to interrupt. A physical alarm clock removes the excuse for the phone to be there.' },
+      { title: 'A "brain dump" notebook by the bed', body: 'For the racing thoughts that prevent sleep. Keep a small notebook and pen on the bedside. When a thought arrives, write it down and return to rest. You don\'t have to act on it. You just have to store it outside your head. The notebook holds it. You don\'t have to.' }
+    ]
+  },
+  bathroom: {
+    name: 'Bathroom', emoji: '🛁',
+    intro: 'The bathroom is an underused ADHD reset tool. Sensory input here (temperature, scent, sound, pressure) is some of the most immediately regulating available. Use it intentionally.',
+    color: '#7aaac0',
+    steps: [
+      { title: 'The 3-minute reset shower', body: 'A shower doesn\'t have to be a full grooming event. When your nervous system is in alarm, three minutes of water and heat is a legitimate intervention. The proprioceptive input (water pressure on skin) is regulation. Give yourself permission to use it that way.' },
+      { title: 'Scent as medicine', body: 'One bath product or soap with a scent that reliably calms you. Keep it specifically for hard days — don\'t use it every day or it loses its power as a signal. Eucalyptus, lavender, citrus — find yours. When the alarm goes off, this is your olfactory anchor.' },
+      { title: 'Reduce the visual overwhelm', body: 'Bottles lined up on the side of the bath, products everywhere, empty shampoos that haven\'t been thrown away. Each one is a tiny open loop. A small basket that everything goes in (even messily) reduces visual noise and makes the room feel less like a task list.' },
+      { title: 'Cold water regulation', body: 'Cold water on the wrists, the back of the neck, or the face is one of the fastest nervous system regulators available — it activates the vagus nerve. You don\'t need a cold shower. Just 15 seconds of cold water on the wrists.' },
+      { title: 'Permission to lock the door', body: 'Five minutes alone in the bathroom with the door locked is a legitimate parenting strategy. It is not abandonment. It is a parent regulating their nervous system so they can return to their children less reactive. Put a sign on the door. Bring a drink. Use it without guilt.' }
+    ]
+  },
+  hallway: {
+    name: 'Hallway & Entry', emoji: '🚪',
+    intro: 'The hallway is your brain\'s transition zone. Every time you move from inside to outside, or from "mum mode" to "work mode," your ADHD brain needs a physical signal. Build it here.',
+    color: '#d09060',
+    steps: [
+      { title: 'The sensory transition cue', body: 'Pick one cue that lives in the hallway that signals "mode change." A specific scent (a candle sniffed on the way out), a touch (a textured object on a hook you brush with your hand), a sound (a chime). Every time you pass it: mode switch. This is the 10-Second Transition Ritual.' },
+      { title: 'The Everything Hook', body: 'Keys, bag, lanyard, earbuds, sunglasses — all on one hook or in one tray by the door. When these things have a place, you spend zero seconds looking for them in the morning. Zero. This is not about tidiness. It\'s about removing morning decision fatigue.' },
+      { title: 'Shoes at the door — always', body: 'Specifically for the back door or garden access: outdoor shoes available without going upstairs. The fewer steps between you and outside, the more often you\'ll access it when you need a reset.' },
+      { title: 'A "leaving reminder" visual', body: 'A whiteboard, a sticky note frame, or a chalkboard at eye level by the front door. Tonight, write one thing you need tomorrow. Phone charged? Packed lunch? Permission slip? You check it on the way out. Decision made yesterday, executed today.' },
+      { title: 'Reduce the pile-up zone', body: 'Hallways become ADHD dumping grounds — post, school bags, random objects. One basket for "deal with this" items. One rule: if the basket is full, it gets dealt with before anything else goes in. Not every day. Just when it\'s full.' }
+    ]
+  },
+  kids: {
+    name: "Kids' Space", emoji: '🧸',
+    intro: "Managing children's spaces with ADHD is genuinely one of the hardest things. The goal here is not a tidy children's room. The goal is a room that doesn't add to your load.",
+    color: '#c07878',
+    steps: [
+      { title: 'The "floor must be clear" rule — only the floor', body: 'Everything else can be wherever. But the floor must be clear enough to walk without stepping on things. This is safety, not tidiness. Implement it as a before-bed 5-minute sweep. All family members with hands. Not perfect. Just walkable.' },
+      { title: 'Fewer toys, more access', body: 'The paradox of ADHD children and toys: more toys creates more mess creates more overwhelm creates more paralysis. Rotate toys — half in a box in a cupboard, half out. Every 2–3 weeks, swap. Each rotation feels like new toys. Mess stays manageable.' },
+      { title: 'Visual cues for their routines too', body: 'A simple picture schedule for children reduces the number of times they ask you what happens next — which reduces your decision load. "After school: snack → play → tidy → dinner." Draw it. Photograph it. Laminate it. Put it where they can see it.' },
+      { title: 'One defined "drop zone" per child', body: 'A hook, a tray, a box — with their name on it. School bag. PE kit. Shoes. Everything to do with one child lives here. When things are lost, you check the zone first. This externalises the mental load of tracking each child\'s stuff.' },
+      { title: 'Reduce the sensory noise of their space in yours', body: 'If you are sensory-sensitive, having toys visible in shared spaces is genuinely dysregulating. You are allowed to close doors. You are allowed to use storage baskets that hide things. Reducing your visual noise is not ignoring your children. It\'s protecting your nervous system.' }
+    ]
+  }
+};
+
+function openRoom(id) {
+  const r = ROOMS[id];
+  const detail = document.getElementById('roomDetail');
+  document.getElementById('roomList').style.display = 'none';
+  detail.style.display = 'block';
+  detail.innerHTML = `
+    <button class="room-back" onclick="closeRoom()">← All Rooms</button>
+    <div class="hero" style="background:linear-gradient(135deg,${r.color}22,#f8f8f4);margin-bottom:20px;">
+      <div class="badge" style="margin-bottom:6px;">${r.emoji} Sanctuary Setup</div>
+      <h1 style="font-size:1.7rem;">${r.name}</h1>
+      <p>${r.intro}</p>
+    </div>
+    ${r.steps.map((s,i)=>`
+    <div class="card" style="border-left:4px solid ${r.color};">
+      <div class="setup-step">
+        <div class="setup-num" style="background:${r.color};">${i+1}</div>
+        <div class="setup-body"><h4>${s.title}</h4><p>${s.body}</p></div>
+      </div>
+    </div>`).join('')}
+    <button class="room-back" onclick="closeRoom()">← All Rooms</button>`;
+  window.scrollTo(0,0);
+}
+
+function closeRoom() {
+  document.getElementById('roomList').style.display = 'block';
+  document.getElementById('roomDetail').style.display = 'none';
+  window.scrollTo(0,0);
+}
+
+// ═══════════════════════════════════════
+// SENSORY PROFILE QUIZ
+// ═══════════════════════════════════════
+const answers = {};
+function selectOpt(btn, q, val) {
+  btn.closest('.quiz-options').querySelectorAll('.quiz-opt').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  answers[q] = val;
+}
+
+function submitProfile() {
+  const qs = ['q1','q2','q3','q4','q5','q6'];
+  if (qs.some(q => !answers[q])) { alert('Please answer all questions first.'); return; }
+  const counts = { seek:0, avoid:0, mixed:0 };
+  qs.forEach(q => counts[answers[q]]++);
+  
+  let type, badge, colour, tips, principle;
+  if (counts.seek >= 4) {
+    type = 'Sensory Seeker 🔥'; colour = '#fceee0';
+    badge = `<div class="profile-badge" style="background:${colour};border:2px solid var(--earth-light)"><div style="font-size:48px;margin-bottom:12px;">🔥</div><h2 style="color:var(--earth)">You're a Sensory Seeker</h2><p style="color:#5a3820;line-height:1.6">Your brain needs input to regulate. Silence and stillness can feel worse than noise and movement. You work best with background sound, movement freedom, and stimulating environments.</p></div>`;
+    tips = `<h3>🔥 Design your home for a Seeker brain</h3><ul style="margin-top:10px;"><li>Background music or brown noise playing in working spaces</li><li>Brighter lighting — consider a daylight bulb at your desk</li><li>Fidget tools on every surface you work at</li><li>Walking while thinking is valid — designate a pace route</li><li>Scent diffusers with energising smells (citrus, peppermint) in work spaces</li><li>High-stimulation breaks: dance, cold water, upbeat music</li></ul>`;
+    principle = 'Your home needs to meet your need for input. The goal is not a calm, minimalist space — it is a space with controlled, helpful stimulation. Stop trying to make yourself work in a sterile room.';
+  } else if (counts.avoid >= 4) {
+    type = 'Sensory Avoider 🌊'; colour = '#e4eff8';
+    badge = `<div class="profile-badge" style="background:${colour};border:2px solid var(--sky)"><div style="font-size:48px;margin-bottom:12px;">🌊</div><h2 style="color:var(--sky)">You're a Sensory Avoider</h2><p style="color:#2a3a5a;line-height:1.6">Your brain gets overwhelmed by too much input. You need lower stimulation, more visual simplicity, and quiet to function. What looks "calm" to others is what you actually need to operate.</p></div>`;
+    tips = `<h3>🌊 Design your home for an Avoider brain</h3><ul style="margin-top:10px;"><li>Dimmer switches in every room you use regularly</li><li>Noise-cancelling headphones as a non-negotiable tool</li><li>Clear surfaces — visual noise is neurological noise for you</li><li>Neutral, muted colour palettes in your workspace</li><li>Close doors to reduce the visual field</li><li>Soft, calming scents (lavender, chamomile) as anchors</li></ul>`;
+    principle = 'Your home needs to reduce input, not add to it. The goal is visual quiet, sensory simplicity, and controlled access to overstimulating environments. You are not antisocial or precious — your brain works best with less.';
+  } else {
+    type = 'Sensory Flexible 🌿'; colour = '#e8f0e8';
+    badge = `<div class="profile-badge" style="background:${colour};border:2px solid var(--sage-light)"><div style="font-size:48px;margin-bottom:12px;">🌿</div><h2 style="color:var(--forest)">You're Sensory Flexible</h2><p style="color:#2a3a2a;line-height:1.6">Your needs shift depending on your state, the day, and what you're doing. You're context-dependent — sometimes you need input, sometimes quiet. The key is learning to read which one you need <em>right now</em>.</p></div>`;
+    tips = `<h3>🌿 Design your home for a Flexible brain</h3><ul style="margin-top:10px;"><li>Create one high-stimulation zone and one low-stimulation zone</li><li>Invest in adaptable lighting (dimmer, different lamps)</li><li>Build a "sensory check-in" into transitions: which mode am I in today?</li><li>Both a fidget basket AND noise-cancelling headphones available</li><li>Know your tells: what signals you need input vs. need quiet?</li></ul>`;
+    principle = 'Your home needs to give you options. You can\'t design for one mode because you operate in multiple modes. The key tool is noticing — which state am I in right now, and what does this brain need?';
+  }
+
+  document.getElementById('quizForm').style.display = 'none';
+  const result = document.getElementById('profileResult');
+  document.getElementById('profileBadge').innerHTML = badge;
+  document.getElementById('profileTips').innerHTML = tips;
+  document.getElementById('profilePrinciple').textContent = principle;
+  result.style.display = 'block';
+  localStorage.setItem('shp_profile', type);
+}
+
+function resetProfile() {
+  document.getElementById('quizForm').style.display = 'block';
+  document.getElementById('profileResult').style.display = 'none';
+}
+
+// ═══════════════════════════════════════
+// DOPAMINE MENU
+// ═══════════════════════════════════════
+const dmSelected = new Set();
+function toggleDM(btn, item) {
+  if (dmSelected.has(item)) { dmSelected.delete(item); btn.classList.remove('selected'); }
+  else { dmSelected.add(item); btn.classList.add('selected'); }
+}
+function addCustomDM() {
+  const val = document.getElementById('dmCustomInput').value.trim();
+  if (!val) return;
+  dmSelected.add('⭐ ' + val);
+  document.getElementById('dmCustomInput').value = '';
+  const wrap = document.getElementById('dm-create');
+  const btn = document.createElement('button');
+  btn.className = 'dm-item selected';
+  btn.textContent = '⭐ ' + val;
+  btn.onclick = () => toggleDM(btn, '⭐ ' + val);
+  wrap.appendChild(btn);
+}
+function buildDMMenu() {
+  if (dmSelected.size === 0) { alert('Pick at least one activity first.'); return; }
+  const output = document.getElementById('dmOutput');
+  const list = document.getElementById('dmList');
+  list.innerHTML = [...dmSelected].map(i => `<li>${i}</li>`).join('');
+  output.style.display = 'block';
+  output.scrollIntoView({behavior:'smooth', block:'start'});
+  localStorage.setItem('shp_dm', JSON.stringify([...dmSelected]));
+}
+
+// Restore saved DM items
+const savedDM = JSON.parse(localStorage.getItem('shp_dm') || '[]');
+savedDM.forEach(item => {
+  dmSelected.add(item);
+  document.querySelectorAll('.dm-item').forEach(btn => {
+    if (btn.textContent.trim() === item) btn.classList.add('selected');
+  });
+});
+
+// ═══════════════════════════════════════
+// DONE LIST
+// ═══════════════════════════════════════
+let doneItems = JSON.parse(localStorage.getItem('shp_done_today') || '[]');
+const doneIcons = ['🌿','✨','🌟','🍃','💛','🌸','🌱','🦋','☀️','🌼'];
+
+function renderDoneList() {
+  const list = document.getElementById('doneList');
+  const summary = document.getElementById('doneSummary');
+  const count = document.getElementById('doneCount');
+  if (!doneItems.length) {
+    list.innerHTML = '<div class="done-empty">Nothing yet — but you will. Add the first thing you did today.<br>Made tea? Counts. Got dressed? Counts. Read this? Counts.</div>';
+    summary.style.display = 'none';
+    return;
+  }
+  summary.style.display = 'block';
+  count.textContent = doneItems.length;
+  list.innerHTML = doneItems.map((item,i) => `
+    <div class="done-item">
+      <span class="di-icon">${doneIcons[i % doneIcons.length]}</span>
+      <span class="di-text">${item}</span>
+      <button class="di-del" onclick="removeDone(${i})">×</button>
+    </div>`).join('');
+}
+
+function addDone() {
+  const inp = document.getElementById('doneInput');
+  const val = inp.value.trim();
+  if (!val) return;
+  doneItems.push(val);
+  inp.value = '';
+  saveDone();
+  renderDoneList();
+}
+
+function quickAdd(item) {
+  doneItems.push(item);
+  saveDone();
+  renderDoneList();
+}
+
+function removeDone(i) {
+  doneItems.splice(i, 1);
+  saveDone();
+  renderDoneList();
+}
+
+function saveDone() {
+  localStorage.setItem('shp_done_today', JSON.stringify(doneItems));
+}
+
+renderDoneList();
+
+// Reset done list at midnight
+const lastDate = localStorage.getItem('shp_done_date');
+const today = new Date().toDateString();
+if (lastDate !== today) { doneItems = []; localStorage.setItem('shp_done_date', today); saveDone(); }
+
+// ═══════════════════════════════════════
+// PERMISSION SLIPS
+// ═══════════════════════════════════════
+function grantSlip(id) {
+  const btn = document.getElementById(id);
+  btn.textContent = '✓ Permission granted — put this one down';
+  btn.classList.add('granted');
+}
+
+// ═══════════════════════════════════════
+// UNMASKING CHECKBOXES
+// ═══════════════════════════════════════
+function toggleMask(cbId, textId) {
+  const cb = document.getElementById(cbId);
+  const txt = document.getElementById(textId);
+  const checked = !cb.classList.contains('checked');
+  cb.classList.toggle('checked', checked);
+  cb.textContent = checked ? '✓' : '　';
+  txt.classList.toggle('crossed', checked);
+}
+
+// ═══════════════════════════════════════
+// BURNOUT BLUEPRINT
+// ═══════════════════════════════════════
+function toggleSign(btn) { btn.classList.toggle('sel'); }
+
+function saveBurnout() {
+  const data = {
+    bp1: document.getElementById('bp1').value,
+    bp2: document.getElementById('bp2').value,
+    bp3: document.getElementById('bp3').value,
+    bp4: document.getElementById('bp4').value,
+    bp5: document.getElementById('bp5').value,
+    signs: [...document.querySelectorAll('.bp-sign.sel')].map(b => b.textContent)
+  };
+  localStorage.setItem('shp_burnout', JSON.stringify(data));
+  const n = document.getElementById('savedNotice');
+  n.style.display = 'block';
+  setTimeout(() => n.style.display = 'none', 3000);
+}
+
+// Restore saved burnout data
+const savedBP = JSON.parse(localStorage.getItem('shp_burnout') || 'null');
+if (savedBP) {
+  ['bp1','bp2','bp3','bp4','bp5'].forEach(k => {
+    if (document.getElementById(k) && savedBP[k]) document.getElementById(k).value = savedBP[k];
+  });
+  if (savedBP.signs) {
+    document.querySelectorAll('.bp-sign').forEach(btn => {
+      if (savedBP.signs.includes(btn.textContent)) btn.classList.add('sel');
+    });
+  }
+}
+
+// ═══════════════════════════════════════
+// HELP SCRIPTS
+// ═══════════════════════════════════════
+function toggleScript(header) {
+  const body = header.nextElementSibling;
+  const arrow = header.querySelector('.sarrow');
+  const open = body.classList.toggle('open');
+  arrow.textContent = open ? '▲' : '▼';
+}
+
+function copyScript(btn, id) {
+  const text = btn.previousElementSibling.textContent.trim();
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✓ Copied!';
+    setTimeout(() => btn.textContent = 'Copy to clipboard', 2000);
+  }).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+    btn.textContent = '✓ Copied!';
+    setTimeout(() => btn.textContent = 'Copy to clipboard', 2000);
+  });
+}
+
+// ═══════════════════════════════════════
+// PRINT SECTION
+// ═══════════════════════════════════════
+function printSection(tabId) {
+  switchTab(tabId.replace('tab-',''));
+  setTimeout(() => window.print(), 300);
+}
+</script>
+</body>
+</html>
